@@ -10,9 +10,9 @@ How can a quantum computer help us solve a combinatorial problem? A natural idea
 
 Take a graph and split its nodes into two groups: MaxCut asks for the split that cuts as many edges as possible. The statement is simple, but the problem is NP-hard. However, if each node is associated with a qubit, the maximum cuts of a graph with edges $E$ are the ground states of the antiferromagnetic Ising Hamiltonian
 
-$$
-H_P=\sum_{(i,j)\in E}\frac{1}{2}\left(\sigma^z_i\sigma^z_j-I\right).
-$$
+```math
+H_P = \frac{1}{2} \sum_{(i,j)\in E} ( \sigma_{i}^{z} \, \sigma_{j}^{z} - I )
+```
 
 How do we reach them? The **adiabatic theorem** suggests a way: we prepare the ground state of a simpler Hamiltonian, and slowly turn that Hamiltonian into $H_P$. If the evolution is slow enough, the system stays close to the instantaneous ground state of the total, time-dependent Hamiltonian and at the end we measure a maximum cut with high probability. This is the idea behind **quantum annealing**, and all the approaches below are built on it or inspired by it.
 
